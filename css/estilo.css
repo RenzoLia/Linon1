@@ -1,0 +1,787 @@
+/* ---------------------------------------------------- */
+/* 1. RESET Y VARIABLES DE COLOR (TEMA LINON - OSCURO/LUJO) */
+/* ---------------------------------------------------- */
+:root {
+    /* Paleta de Colores (Elegante/Oscuro) */
+    --color-fondo: #1A1A1A;         /* Gris Oscuro (Fondo Principal) */
+    --color-fondo-secundario: #252525; /* Gris Medio (Fondos de Tarjetas) */
+    --color-texto-principal: #F0F0F0;  /* Blanco Hueso (Texto Principal) */
+    --color-texto-secundario: #a0a0a0; /* Gris Claro (Texto Secundario) */
+    --color-acento-principal: #BFA181; /* Tono Dorado/Bronce (Acentos y Botones) */
+    --color-borde: #444444;         /* Borde gris oscuro */
+
+    /* Tipografía (Elegante) */
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'Lato', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto-principal);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ---------------------------------------------------- */
+/* 2. EFECTO DE CARGA (SPLASH SCREEN) - Estilo Lujo */
+/* ---------------------------------------------------- */
+.splash-mitad {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    height: 50vh;
+    background-color: var(--color-fondo-secundario);
+    z-index: 100;
+    transition: transform 1.5s cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+#splash-superior { top: 0; }
+#splash-inferior { bottom: 0; }
+
+#splash-logo {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    font-weight: 600;
+    color: var(--color-acento-principal); /* Color Acento */
+    z-index: 101;
+    opacity: 1;
+    transition: opacity 0.3s ease-out;
+}
+
+/* Clases de JS (sin cambios) */
+.splash-superior-abierto { transform: translateY(-100vh); }
+.splash-inferior-abierto { transform: translateY(100vh); }
+
+/* Ocultar contenido hasta que el JS lo muestre */
+.oculto {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s;
+}
+
+/* ---------------------------------------------------- */
+/* 3. ESTILOS GENERALES (TIPOGRAFÍA Y BOTONES) */
+/* ---------------------------------------------------- */
+
+.titulo-serif {
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 600;
+    color: var(--color-texto-principal);
+    text-shadow: none; /* Quitamos el text-shadow neón */
+}
+
+.titulo-seccion {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-acento-principal);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.texto-sans { 
+    font-family: var(--font-sans); 
+    font-weight: 300; 
+    color: var(--color-texto-secundario);
+    font-size: 1.1rem;
+}
+
+.nombre-producto {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--color-texto-principal);
+}
+
+.precio-destacado {
+    color: var(--color-acento-principal);
+    font-weight: 700;
+}
+
+/* Botón Principal (CTA) */
+.boton-cta {
+    background-color: var(--color-acento-principal); /* Dorado */
+    color: var(--color-fondo); /* Texto oscuro */
+    padding: 15px 35px;
+    border: 1px solid var(--color-acento-principal);
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: var(--font-sans);
+    transition: background-color 0.3s, color 0.3s;
+    margin-top: 20px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.boton-cta:hover {
+    background-color: transparent; /* Fondo transparente */
+    color: var(--color-acento-principal); /* Texto dorado */
+}
+
+/* ¡CORREGIDO! Botón Secundario (WhatsApp) */
+.boton-cta.boton-secundario {
+    background-color: transparent;
+    color: var(--color-acento-principal);
+    border: 1px solid var(--color-acento-principal);
+}
+
+.boton-cta.boton-secundario:hover {
+    background-color: var(--color-acento-principal);
+    color: var(--color-fondo);
+}
+
+
+/* ---------------------------------------------------- */
+/* 4. HEADER Y NAVEGACIÓN */
+/* ---------------------------------------------------- */
+#encabezado-principal {
+    position: sticky;
+    top: 0;
+    background-color: rgba(26, 26, 26, 0.95); /* Fondo oscuro semi-transparente */
+    padding: 20px 5%;
+    z-index: 50;
+    border-bottom: 1px solid var(--color-borde);
+    backdrop-filter: blur(5px);
+}
+
+nav { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+.logo { 
+    font-family: var(--font-serif); 
+    font-size: 2rem; 
+    font-weight: 700;
+    color: var(--color-acento-principal);
+    letter-spacing: 1px;
+}
+.enlaces-nav { 
+    list-style: none; 
+    display: flex; 
+    transition: transform 0.3s ease-in-out; 
+}
+.enlaces-nav a { 
+    color: var(--color-texto-secundario); 
+    text-decoration: none; 
+    padding: 0 20px; 
+    font-family: var(--font-sans);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: color 0.3s; 
+}
+.enlaces-nav a:hover { 
+    color: var(--color-texto-principal); 
+}
+
+/* Menú Móvil (Hamburguesa) */
+.menu-hamburguesa { display: none; }
+
+
+/* ---------------------------------------------------- */
+/* 5. SECCIONES (INICIO, CATÁLOGO, LOOKBOOK) */
+/* ---------------------------------------------------- */
+.seccion-contenido { 
+    padding: 100px 5%; 
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.banner-hero { 
+    text-align: center; 
+    padding: 150px 0; 
+    background-color: var(--color-fondo-secundario);
+    border-bottom: 1px solid var(--color-borde);
+}
+.banner-hero h1 {
+    margin-bottom: 15px;
+}
+
+/* Módulo Producto de la Semana */
+.modulo-destacado {
+    padding: 50px;
+    margin-top: 50px;
+    text-align: center;
+    background-color: var(--color-fondo);
+    border: 1px solid var(--color-borde);
+}
+
+.contador-tiempo {
+    font-size: 2.5rem;
+    font-family: var(--font-serif);
+    margin: 20px 0;
+    color: var(--color-acento-principal);
+    letter-spacing: 1px;
+}
+
+.tarjeta-producto {
+    padding: 15px;
+    transition: box-shadow 0.3s ease-in-out;
+}
+.tarjeta-producto:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Sombra oscura */
+}
+.tarjeta-producto img {
+    max-width: 300px;
+    width: 100%;
+    display: block;
+    margin: 20px auto;
+}
+
+/* Catálogo */
+.seccion-catalogo { 
+    background-color: var(--color-fondo); 
+    text-align: center; 
+}
+.barra-filtro { 
+    padding: 20px 0; 
+    margin-bottom: 40px; 
+    border-bottom: 1px solid var(--color-borde);
+    font-family: var(--font-sans);
+}
+select, input[type="text"], input[type="email"], input[type="tel"], textarea {
+    padding: 12px; 
+    margin: 0 10px; 
+    background-color: var(--color-fondo-secundario);
+    color: var(--color-texto-principal); 
+    border: 1px solid var(--color-borde);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    border-radius: 0;
+}
+select:focus, input:focus, textarea:focus {
+    outline: 1px solid var(--color-acento-principal);
+    border-color: var(--color-acento-principal);
+}
+
+.rejilla-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    padding-top: 30px;
+}
+
+.item-producto {
+    background-color: var(--color-fondo-secundario); 
+    padding: 20px;
+    border: 1px solid var(--color-borde);
+    transition: box-shadow 0.3s ease;
+    text-align: left;
+}
+.item-producto:hover { 
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); 
+}
+
+/* --- CORRECCIÓN: TAMAÑO DE CUADRO UNIFORME EN COLECCIÓN --- */
+.item-producto img {
+    width: clamp(100px, 100%, 500px);
+    height: 400px; /* Altura fija para la imagen */
+    object-fit: contain; /* Muestra la imagen completa */
+    display: block;
+    margin: 0 auto 15px auto;
+    background-color: var(--color-fondo); /* Fondo para 'contain' */
+}
+/* ----------------------------------------------------------------- */
+
+/* Lookbook (Carrusel) */
+.seccion-estilos {
+    background-color: var(--color-fondo-secundario);
+    text-align: center;
+    overflow: hidden;
+    padding: 80px 0; 
+}
+.seccion-estilos h1, .seccion-estilos .texto-sans {
+    padding: 0 5%;
+    margin-bottom: 15px;
+}
+
+.carrusel-contenedor {
+    display: flex;
+    overflow-x: hidden;
+    padding: 30px 5%;
+    gap: 20px;
+    transition: scroll-left 0.5s ease-in-out;
+}
+.item-carrusel {
+    flex: 0 0 calc((100% / 3) - 20px);
+    position: relative;
+    overflow: hidden;
+    height: 60vh;
+    min-width: 300px;
+    background-color: var(--color-fondo); /* Fondo para 'contain' */
+}
+
+/* --- CORRECCIÓN: MOSTRAR IMAGEN COMPLETA EN LOOKBOOK --- */
+.item-carrusel img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Cambiado a 'contain' */
+    display: block;
+    transition: transform 0.5s ease;
+}
+/* ------------------------------------------------------- */
+
+.item-carrusel:hover img {
+    transform: scale(1.05);
+}
+.item-carrusel p {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-size: 0.9rem;
+    font-family: var(--font-sans);
+    color: var(--color-texto-principal);
+    background-color: rgba(26, 26, 26, 0.8); /* Fondo oscuro */
+    padding: 5px 10px;
+    z-index: 5;
+    text-transform: uppercase;
+}
+.carrusel-contenedor::-webkit-scrollbar {
+    display: none;
+}
+
+/* ---------------------------------------------------- */
+/* 6. SECCIÓN EL DISEÑADOR (NARRATIVA) */
+/* ---------------------------------------------------- */
+.seccion-narrativa {
+    background-color: var(--color-fondo);
+    padding: 80px 5%;
+}
+.narrativa-contenido {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+.artista-bio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 40px;
+}
+.img-artista {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--color-fondo-secundario);
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+.artista-bio p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    text-align: justify;
+    color: var(--color-texto-secundario);
+}
+.nombre-artista {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.8rem;
+    color: var(--color-acento-principal);
+}
+
+/* ---------------------------------------------------- */
+/* 7. SECCIÓN CONTACTO */
+/* ---------------------------------------------------- */
+.seccion-contacto {
+    background-color: var(--color-fondo-secundario);
+    padding: 80px 5%;
+}
+.contacto-flex {
+    display: flex;
+    gap: 50px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+.formulario-contacto, .info-contacto {
+    flex: 1;
+    min-width: 300px;
+}
+.formulario-contacto h2, .info-contacto h2 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.8rem;
+    color: var(--color-texto-principal);
+    margin-bottom: 20px;
+}
+.formulario-contacto label {
+    display: block;
+    margin-top: 15px;
+    color: var(--color-texto-secundario);
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+.formulario-contacto input, .formulario-contacto textarea {
+    width: 100%;
+}
+.info-contacto p {
+    margin-bottom: 10px;
+    color: var(--color-texto-secundario);
+}
+.info-contacto a {
+    color: var(--color-acento-principal);
+    text-decoration: none;
+    font-weight: 600;
+}
+.info-contacto a:hover {
+    text-decoration: underline;
+}
+
+/* Estilos para la lista de íconos */
+.lista-iconos {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+}
+.lista-iconos li {
+    margin-bottom: 15px;
+}
+.lista-iconos a {
+    font-size: 1.1rem;
+    color: var(--color-texto-secundario);
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    font-weight: 400;
+}
+.lista-iconos a:hover {
+    color: var(--color-acento-principal);
+    text-decoration: none;
+}
+.lista-iconos a i {
+    margin-right: 10px;
+    color: var(--color-acento-principal);
+    transition: color 0.3s;
+    font-size: 1.4em;
+}
+.lista-iconos a:hover i {
+    color: var(--color-acento-principal);
+}
+
+/* Estilos para el bloque de WhatsApp */
+.whatsapp-link {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-borde);
+}
+.whatsapp-link p {
+    font-size: 0.9rem;
+    color: var(--color-texto-secundario);
+    margin-top: 10px;
+}
+
+/* ---------------------------------------------------- */
+/* 8. MODALES (GENERAL) */
+/* ---------------------------------------------------- */
+.modal {
+    display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+    width: 100%; height: 100%; overflow: auto;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+}
+.contenido-modal {
+    background-color: var(--color-fondo-secundario); 
+    margin: 10% auto; 
+    padding: 40px;
+    border: 1px solid var(--color-borde);
+    width: 90%; 
+    max-width: 500px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2); 
+    position: relative;
+    color: var(--color-texto-principal);
+}
+.boton-cerrar, .boton-cerrar-exito { 
+    color: var(--color-texto-secundario); 
+    float: right; 
+    font-size: 28px; 
+    font-weight: bold; 
+    cursor: pointer; 
+    transition: color 0.3s;
+}
+.boton-cerrar:hover, .boton-cerrar-exito:hover {
+    color: var(--color-texto-principal);
+}
+
+/* Estilos del Formulario de Pago */
+#formulario-pago label { 
+    display: block; 
+    margin-top: 15px; 
+    color: var(--color-texto-secundario); 
+    font-weight: bold; 
+    font-size: 0.9rem;
+}
+#formulario-pago input, #formulario-pago select {
+    width: 100%; 
+    padding: 12px; 
+    margin-top: 5px; 
+    background-color: var(--color-fondo);
+    color: var(--color-texto-principal); 
+    border: 1px solid var(--color-borde);
+}
+
+/* Estilos del Ticket de Confirmación */
+.recibo-ticket {
+    padding: 20px; 
+    text-align: left; 
+    background-color: var(--color-fondo);
+    border: 1px dashed var(--color-acento-principal); 
+    margin-top: 20px;
+}
+.recibo-ticket h1 { font-size: 3rem; color: var(--color-texto-principal); text-align: center; margin-bottom: 15px; }
+.recibo-ticket hr { margin: 15px 0; border: none; border-top: 1px dashed var(--color-borde); }
+
+
+/* ---------------------------------------------------- */
+/* 9. ESTILOS DEL MODAL DE DETALLE (E-COMMERCE) */
+/* ---------------------------------------------------- */
+.contenido-modal.modal-detalle {
+    max-width: 900px;
+    margin: 5% auto;
+    padding: 0;
+    overflow: hidden;
+}
+
+#detalle-producto-contenedor {
+    display: flex;
+    flex-wrap: nowrap;
+    padding: 30px;
+    gap: 40px;
+}
+
+/* Columna de la Galería de Imágenes */
+.detalle-galeria {
+    flex: 1 1 50%;
+    text-align: center;
+}
+.imagen-detalle-principal {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    display: block;
+    margin: 0 auto 15px auto;
+    border: 1px solid var(--color-borde);
+    background-color: var(--color-fondo); /* Fondo para 'contain' */
+    object-fit: contain;
+}
+
+/* Thumbnails (Vistas Secundarias) */
+.vistas-secundarias {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+.vista-thumbnail {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    background-color: var(--color-fondo);
+    cursor: pointer;
+    opacity: 0.6;
+    border: 2px solid var(--color-borde);
+    transition: opacity 0.2s, border-color 0.2s;
+}
+.vista-thumbnail:hover, .vista-thumbnail.activo {
+    opacity: 1;
+    border-color: var(--color-acento-principal);
+}
+
+/* Columna de Información (Nombre, Precio, Talla) */
+.detalle-info {
+    flex: 1 1 50%;
+    display: flex;
+    flex-direction: column;
+}
+.detalle-info h2 {
+    margin-top: 0;
+    font-size: clamp(2rem, 3vw, 3rem);
+}
+.precio-actual {
+    font-size: 1.5rem;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+.descripcion-corta {
+    margin-bottom: 30px;
+    font-style: italic;
+    color: var(--color-texto-secundario);
+}
+.opciones-talla label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: var(--color-texto-principal);
+}
+.opciones-talla select {
+    width: 100%;
+    max-width: 200px;
+}
+
+
+/* ---------------------------------------------------- */
+/* 10. RESPONSIVIDAD Y MENÚ MÓVIL (Max 768px) */
+/* ---------------------------------------------------- */
+@media screen and (max-width: 768px) {
+    
+    /* 10.1 HEADER Y MENÚ HAMBURGUESA */
+    
+    .menu-hamburguesa {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        width: 30px;
+        height: 25px;
+        cursor: pointer;
+        z-index: 60;
+    }
+    
+    .menu-hamburguesa span {
+        display: block;
+        width: 100%;
+        height: 3px;
+        background-color: var(--color-acento-principal); /* Color Acento */
+        transition: all 0.3s linear;
+        border-radius: 5px;
+    }
+    
+    .menu-hamburguesa.activo span:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+    
+    .menu-hamburguesa.activo span:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .menu-hamburguesa.activo span:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    .enlaces-nav {
+        position: absolute;
+        top: 70px; /* Ajustar a la altura del header */
+        right: 0;
+        flex-direction: column;
+        background-color: var(--color-fondo-secundario);
+        width: 80%;
+        height: 100vh;
+        padding: 20px;
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.2);
+        transform: translateX(100%);
+        z-index: 55;
+    }
+
+    .enlaces-nav.activo {
+        transform: translateX(0);
+    }
+
+    .enlaces-nav li {
+        text-align: left;
+        margin: 15px 0;
+        border-bottom: 1px solid var(--color-borde);
+        padding-bottom: 5px;
+    }
+
+    .enlaces-nav a {
+        display: block;
+        padding: 10px 0;
+        font-size: 1.2rem;
+    }
+
+    /* 10.2 SECCIONES Y CONTENIDOS */
+    
+    .seccion-contenido {
+        padding: 60px 5%;
+        min-height: auto;
+    }
+
+    .banner-hero {
+        padding: 80px 0;
+    }
+
+    .titulo-serif {
+        font-size: 2.2rem;
+    }
+
+    .contador-tiempo {
+        font-size: 2rem;
+    }
+    
+    .modulo-destacado {
+        padding: 30px 15px;
+    }
+    
+    .tarjeta-producto img { 
+        max-width: 180px; 
+    }
+
+    /* 10.3 CARRUSEL Y CATÁLOGO */
+
+    /* Muestra solo 1 ítem del carrusel por vista */
+    .item-carrusel {
+        flex: 0 0 calc(100% - 30px);
+        height: 50vh;
+        min-width: 250px;
+    }
+
+    /* Ajustar la altura fija de la imagen del catálogo en móviles */
+    .item-producto img {
+        height: 300px; 
+    }
+    
+    .barra-filtro {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    /* 10.4 CONTACTO */
+    
+    .contacto-flex {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    /* 10.5 DETALLE DE PRODUCTO (MODAL) */
+    .contenido-modal.modal-detalle {
+        max-width: 95%; 
+        margin: 10% auto;
+    }
+    
+    #detalle-producto-contenedor {
+        flex-direction: column; /* Apila imagen e info */
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .imagen-detalle-principal {
+        max-width: 100%; 
+    }
+
+    .detalle-info {
+        text-align: center;
+    }
+
+    .opciones-talla select {
+        max-width: 100%;
+    }
+}
